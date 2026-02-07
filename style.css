@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd1dc, #fff1a8);
+}
+
+/* Sparkles */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: float 6s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0.3; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Card */
+.container {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.75);
+  padding: 35px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 520px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 38px;
+  color: #ff5c8a;
+}
+
+.subtitle {
+  margin: 15px 0 25px;
+  color: #555;
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 15px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+.yes {
+  background: #ff7aa7;
+  color: #fff;
+}
+
+.no {
+  background: #f6c358;
+  color: #fff;
+  position: relative; /* IMPORTANT: default position */
+}
+
+/* Cat video */
+.cat-video {
+  display: none;
+  margin-top: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cat-video video {
+  width: 100%;
+}
+
+/* Jumpscare */
+.jumpscare-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: none;
+  z-index: 999;
+}
+
+.jumpscare-overlay video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
